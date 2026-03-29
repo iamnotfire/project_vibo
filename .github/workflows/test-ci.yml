@@ -1,0 +1,46 @@
+name: Test CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      
+      - name: Print CI start message
+        run: echo "=== CI 测试开始 ==="
+      
+      - name: Check Python version
+        run: python --version
+      
+      - name: Navigate to flask-hello-world directory
+        run: cd flask-hello-world
+      
+      - name: Install dependencies
+        run: |
+          cd flask-hello-world
+          pip install -r requirements.txt
+      
+      - name: Output directory structure
+        run: |
+          echo "Current directory structure:"
+          ls -la
+          echo "Flask app directory structure:"
+          ls -la flask-hello-world/
+      
+      - name: Print CI completion message
+        run: echo "=== CI 测试完成 ==="
